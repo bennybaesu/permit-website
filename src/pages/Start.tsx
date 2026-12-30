@@ -1,19 +1,33 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
 import PageHead from "../components/PageHead";
+import { BUSINESS } from "../data/business";
 import { JURISDICTIONS } from "../data/seed";
+import { submitIntake } from "../lib/store";
 
 type Path = null | "pro" | "owner";
 
 export default function Start() {
   const [path, setPath] = useState<Path>(null);
+  const [sending, setSending] = useState(false);
+  const [failed, setFailed] = useState(false);
   const [sent, setSent] = useState(false);
 
-  function submit(e: FormEvent) {
+  async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    // Phase 1: no backend. Wire this to Netlify Forms or your inbox before launch.
-    setSent(true);
-    window.scrollTo(0, 0);
+    if (sending) return;
+    const form = e.currentTarget;
+    setSending(true);
+    setFailed(false);
+    try {
+      await submitIntake(form);
+      setSent(true);
+      window.scrollTo(0, 0);
+    } catch {
+      setFailed(true);
+    } finally {
+      setSending(false);
+    }
   }
 
   if (sent) {
@@ -28,12 +42,6 @@ export default function Start() {
             You&rsquo;ll get a project number by email, and you can use it to
             check your status without an account.
           </p>
-          <div className="callout">
-            <strong>Developer note:</strong> this form doesn&rsquo;t submit
-            anywhere yet. Add <code>data-netlify=&quot;true&quot;</code> to the
-            form element, or point it at your own endpoint, before you take real
-            work through it.
-          </div>
           <Link to="/" className="btn btn--ghost">
             Back to home
           </Link>
@@ -100,7 +108,13 @@ export default function Start() {
   return (
     <section className="section">
       <div className="container container--narrow">
-        <button className="btn--link" onClick={() => setPath(null)}>
+        <button
+          className="btn--link"
+          onClick={() => {
+            setPath(null);
+            setFailed(false);
+          }}
+        >
           ← Change path
         </button>
         <h1 style={{ marginTop: 14 }}>
@@ -112,27 +126,38 @@ export default function Start() {
         </p>
 
         <form className="lookup" onSubmit={submit}>
+          <input
+            type="hidden"
+            name="applicant"
+            value={pro ? "Licensed professional" : "Owner-builder"}
+          />
+          <input type="hidden" name="bot-field" />
           <h3>Project</h3>
           <div className="field">
             <label htmlFor="addr">Property address</label>
-            <input id="addr" required placeholder="Street address" />
+            <input
+              id="addr"
+              name="property-address"
+              required
+              placeholder="Street address"
+            />
           </div>
           <div className="row">
             <div className="field">
               <label htmlFor="city">City</label>
-              <input id="city" required />
+              <input id="city" name="city" required />
             </div>
             <div className="field">
               <label htmlFor="zip">ZIP</label>
-              <input id="zip" required />
+              <input id="zip" name="zip" required />
             </div>
           </div>
           <div className="field">
             <label htmlFor="jur">Jurisdiction (if you know it)</label>
-            <select id="jur" defaultValue="">
-              <option value="">Not sure, please confirm for me</option>
+            <select id="jur" name="jurisdiction" defaultValue="Not sure">
+              <option value="Not sure">Not sure, please confirm for me</option>
               {JURISDICTIONS.map((j) => (
-                <option key={j.slug} value={j.slug}>
+                <option key={j.slug} value={j.name}>
                   {j.name}
                 </option>
               ))}
@@ -142,6 +167,7 @@ export default function Start() {
             <label htmlFor="scope">Scope of work</label>
             <textarea
               id="scope"
+              name="scope-of-work"
               required
               placeholder="Replace fire-damaged roof structure and rebuild rear bedroom to original footprint."
             />
@@ -149,14 +175,18 @@ export default function Start() {
           <div className="row">
             <div className="field">
               <label htmlFor="val">Estimated job value</label>
-              <input id="val" placeholder="$" />
+              <input id="val" name="estimated-job-value" placeholder="$" />
             </div>
             <div className="field">
               <label htmlFor="plans">Do you have stamped plans?</label>
-              <select id="plans" defaultValue="no">
-                <option value="yes">Yes, ready to submit</option>
-                <option value="progress">In progress</option>
-                <option value="no">No, we need drawings</option>
+              <select
+                id="plans"
+                name="stamped-plans"
+                defaultValue="No, needs drawings"
+              >
+                <option value="Yes, ready to submit">Yes, ready to submit</option>
+                <option value="In progress">In progress</option>
+                <option value="No, needs drawings">No, we need drawings</option>
               </select>
             </div>
           </div>
@@ -169,29 +199,33 @@ export default function Start() {
               <div className="row">
                 <div className="field">
                   <label htmlFor="cslb">CSLB license number</label>
-                  <input id="cslb" required />
+                  <input id="cslb" name="cslb-license-number" required />
                 </div>
                 <div className="field">
                   <label htmlFor="class">Classification</label>
-                  <input id="class" placeholder="B, C-39, etc." />
+                  <input
+                    id="class"
+                    name="license-classification"
+                    placeholder="B, C-39, etc."
+                  />
                 </div>
               </div>
               <div className="field">
                 <label htmlFor="wc">Workers&rsquo; comp policy number</label>
-                <input id="wc" />
+                <input id="wc" name="workers-comp-policy" />
               </div>
             </>
           ) : (
             <>
               <div className="field">
                 <label htmlFor="own">Name as it appears on title</label>
-                <input id="own" required />
+                <input id="own" name="name-on-title" required />
               </div>
               <div className="field">
                 <label htmlFor="occ">Is this your primary residence?</label>
-                <select id="occ" defaultValue="yes">
-                  <option value="yes">Yes</option>
-                  <option value="no">No</option>
+                <select id="occ" name="primary-residence" defaultValue="Yes">
+                  <option value="Yes">Yes</option>
+                  <option value="No">No</option>
                 </select>
               </div>
             </>
@@ -201,21 +235,21 @@ export default function Start() {
           <div className="row">
             <div className="field">
               <label htmlFor="name">Name</label>
-              <input id="name" required />
+              <input id="name" name="name" required />
             </div>
             <div className="field">
               <label htmlFor="co">Company</label>
-              <input id="co" />
+              <input id="co" name="company" />
             </div>
           </div>
           <div className="row">
             <div className="field">
               <label htmlFor="email">Email</label>
-              <input id="email" type="email" required />
+              <input id="email" name="email" type="email" required />
             </div>
             <div className="field">
               <label htmlFor="phone">Phone</label>
-              <input id="phone" type="tel" required />
+              <input id="phone" name="phone" type="tel" required />
             </div>
           </div>
 
@@ -233,6 +267,8 @@ export default function Start() {
             >
               <input
                 id="sms"
+                name="text-updates"
+                value="Yes, agreed to receive texts"
                 type="checkbox"
                 style={{ width: "auto", marginTop: 3 }}
               />
@@ -246,9 +282,21 @@ export default function Start() {
             </label>
           </div>
 
-          <button type="submit" className="btn btn--primary">
-            Submit project
+          <button
+            type="submit"
+            className="btn btn--primary"
+            aria-disabled={sending}
+          >
+            {sending ? "Sending project" : "Submit project"}
           </button>
+
+          {failed && (
+            <div className="error" role="alert">
+              Your project didn&rsquo;t send. What you entered is still here.
+              Check your connection and try again, or email us at{" "}
+              <a href={`mailto:${BUSINESS.email}`}>{BUSINESS.email}</a>.
+            </div>
+          )}
         </form>
       </div>
     </section>

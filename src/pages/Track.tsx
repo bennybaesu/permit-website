@@ -2,6 +2,7 @@ import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
 import PageHead from "../components/PageHead";
 import StatusPlacard from "../components/StatusPlacard";
+import { BUSINESS } from "../data/business";
 import { findJob } from "../lib/store";
 import type { Job } from "../types";
 
@@ -73,8 +74,8 @@ export default function Track() {
           </div>
           <div className="callout">
             <strong>Something look wrong?</strong> Email us at{" "}
-            <a href="mailto:socalpermitrunner@gmail.com">
-              socalpermitrunner@gmail.com
+            <a href={`mailto:${BUSINESS.email}`}>
+              {BUSINESS.email}
             </a>{" "}
             or reply to any email from us.
           </div>
@@ -128,7 +129,7 @@ export default function Track() {
             {failed && (
               <div className="error">
                 That combination doesn&rsquo;t match a job. Check the number and
-                try again, or email us at socalpermitrunner@gmail.com.
+                try again, or email us at {BUSINESS.email}.
               </div>
             )}
 

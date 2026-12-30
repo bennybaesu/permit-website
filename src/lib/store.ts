@@ -11,7 +11,7 @@ import { SEED_JOBS } from "../data/seed";
  *
  * This is deliberate for launch: it lets you use the real UI while you
  * validate the workflow, with zero backend and zero hosting cost. When you
- * outgrow it, swap the four functions below for fetch() calls against a real
+ * outgrow it, swap the job functions below for fetch() calls against a real
  * API and nothing else in the app has to change.
  */
 
@@ -97,4 +97,28 @@ export function nextLocator(): string {
     .filter((n) => !Number.isNaN(n));
   const next = (nums.length ? Math.max(...nums) : 4000) + 1;
   return `RC-${next}`;
+}
+
+/**
+ * Sends a /start submission to Netlify Forms, which emails it to us.
+ * Throws if Netlify didn't accept it, so the page can say so.
+ *
+ * Netlify only accepts forms it finds in the built HTML, so every field name
+ * sent here must also be listed in the hidden "intake" form in index.html.
+ */
+export async function submitIntake(form: HTMLFormElement): Promise<void> {
+  const body = new URLSearchParams();
+  new FormData(form).forEach((value, name) => body.append(name, String(value)));
+  body.set("form-name", "intake");
+  // Netlify uses this field as the subject line of the email.
+  body.set(
+    "subject",
+    `New project: ${body.get("property-address")}, ${body.get("city")}`
+  );
+  const res = await fetch("/", {
+    method: "POST",
+    headers: { "Content-Type": "application/x-www-form-urlencoded" },
+    body: body.toString(),
+  });
+  if (!res.ok) throw new Error(`Intake not accepted: ${res.status}`);
 }

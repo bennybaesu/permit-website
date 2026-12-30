@@ -6,6 +6,7 @@ import {
   useLocation,
   useNavigationType,
 } from "react-router-dom";
+import { BUSINESS } from "../data/business";
 import { COUNTIES } from "../data/counties";
 
 const LINKS = [
@@ -79,7 +80,7 @@ function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div>
-            <h4 className="footer__brand">SoCal Permit Service</h4>
+            <h4 className="footer__brand">{BUSINESS.name}</h4>
             <p style={{ margin: 0 }}>
               Building permits for contractors, plan and engineering firms,
               and homeowners across Southern California.
@@ -126,7 +127,7 @@ function Footer() {
           </div>
         </div>
         <div className="footer__base">
-          © {new Date().getFullYear()} SoCal Permit Service. Demo site.
+          © {new Date().getFullYear()} {BUSINESS.name}. Demo site.
           Legal pages are still needed before going live.
         </div>
       </div>

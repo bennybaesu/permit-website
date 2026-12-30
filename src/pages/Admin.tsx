@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
+import { BUSINESS } from "../data/business";
 import StatusPlacard from "../components/StatusPlacard";
 import { BLANK_STAGES } from "../data/seed";
 import {
@@ -187,7 +188,7 @@ export default function Admin() {
   return (
     <>
       <div className="admin-bar">
-        <span>SoCal Permit Service — staff console</span>
+        <span>{BUSINESS.name} — staff console</span>
         <span className="spacer" />
         <button
           className="btn--link"

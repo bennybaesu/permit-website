@@ -39,6 +39,7 @@ to routes like `/track` 404s.
 ```
 src/
   types.ts               Job, Stage, Department, Jurisdiction, ServiceTier
+  data/business.ts       Business name and email. Change them here only
   data/seed.ts           Demo jobs, jurisdiction records, service tiers
   data/counties.ts       Outlines for the county map on Home
   lib/store.ts           THE ONLY FILE THAT TOUCHES STORAGE
@@ -56,9 +57,9 @@ src/
 ## Hard rules
 
 1. **`src/lib/store.ts` is the storage boundary.** Nothing else may call
-   `localStorage`, `fetch`, or any persistence API. Five functions —
-   `getJobs`, `saveJob`, `deleteJob`, `findJob`, `resetJobs` — are the entire
-   surface. Phase 2 swaps their bodies for API calls; if that swap requires
+   `localStorage`, `fetch`, or any persistence API. Six functions —
+   `getJobs`, `saveJob`, `deleteJob`, `findJob`, `resetJobs`, `submitIntake` —
+   are the entire surface. Phase 2 swaps their bodies for API calls; if that swap requires
    touching any other file, the boundary has been violated.
 
 2. **Never widen what the public tracker exposes.** The lookup is a project
@@ -181,7 +182,6 @@ Flag these if a task touches them — they are not real yet:
 - Jurisdiction records in `seed.ts` — only cover Riverside and Orange County
   cities. Copy now claims all of Southern California; no San Diego, LA or San
   Bernardino jurisdictions exist in `seed.ts` yet
-- `/start` doesn't submit anywhere
 - No privacy policy or terms (required before collecting SMS consent)
 
 ## Working style
