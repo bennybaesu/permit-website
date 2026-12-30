@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import CourtSteps from "../components/CourtSteps";
 import HouseDrawing from "../components/HouseDrawing";
 import TierCard from "../components/TierCard";
+import { BUSINESS } from "../data/business";
 import { COUNTIES, NEIGHBORS } from "../data/counties";
 import { TIERS } from "../data/seed";
 
@@ -56,8 +57,8 @@ export default function Home() {
             </div>
             <p className="hero__email">
               Or email{" "}
-              <a href="mailto:socalpermitrunner@gmail.com">
-                socalpermitrunner@gmail.com
+              <a href={`mailto:${BUSINESS.email}`}>
+                {BUSINESS.email}
               </a>
             </p>
           </div>

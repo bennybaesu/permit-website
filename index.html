@@ -10,6 +10,32 @@
     <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
   </head>
   <body>
+    <!--
+      Netlify registers the /start form from this copy, because it can't see
+      forms that React renders. Field names must match src/pages/Start.tsx.
+    -->
+    <form name="intake" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input name="subject" />
+      <input name="applicant" />
+      <input name="property-address" />
+      <input name="city" />
+      <input name="zip" />
+      <input name="jurisdiction" />
+      <input name="scope-of-work" />
+      <input name="estimated-job-value" />
+      <input name="stamped-plans" />
+      <input name="cslb-license-number" />
+      <input name="license-classification" />
+      <input name="workers-comp-policy" />
+      <input name="name-on-title" />
+      <input name="primary-residence" />
+      <input name="name" />
+      <input name="company" />
+      <input name="email" />
+      <input name="phone" />
+      <input name="text-updates" />
+      <input name="bot-field" />
+    </form>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>

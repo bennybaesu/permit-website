@@ -1,4 +1,5 @@
 import type { CSSProperties } from "react";
+import { BUSINESS } from "../data/business";
 import type { Court, DeptState, Job, StageState } from "../types";
 
 const COURT_TAG: Record<Court, string> = {
@@ -99,7 +100,7 @@ export default function StatusPlacard({
 
       <div className="placard__foot">
         Last updated {job.lastUpdated} · Questions? Email
-        socalpermitrunner@gmail.com
+        {BUSINESS.email}
       </div>
     </div>
   );

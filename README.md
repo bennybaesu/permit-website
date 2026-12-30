@@ -174,7 +174,7 @@ a fake phone number.
 - [ ] Hours, and confirm the service area copy against where jobs actually come from (`Contact.tsx`, `Layout.tsx`, `StatusPlacard.tsx`)
 - [ ] `About.tsx` — your real names and a photo. In a two-person business the people are the pitch
 - [ ] Real jurisdiction data in `src/data/seed.ts` — currently only Riverside and Orange County cities, but the copy now claims all of Southern California; add San Diego, LA and San Bernardino jurisdictions or narrow the copy back down
-- [ ] Wire `/start` to somewhere. Easiest: add `data-netlify="true"` and a `name` to the `<form>` in `Start.tsx` and Netlify Forms captures submissions for free
+- [x] `/start` sends to Netlify Forms (form name `intake`), which emails each submission. Recipients are set in Netlify under Forms > Submission notifications
 - [ ] Privacy policy and terms — required if you're collecting SMS consent
 - [ ] Real pricing decision: publish it or don't, but pick
 

@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import PageHead from "../components/PageHead";
+import { BUSINESS } from "../data/business";
 
 export default function Contact() {
   return (
@@ -14,8 +15,8 @@ export default function Contact() {
             <div className="spec__row">
               <dt>Email</dt>
               <dd>
-                <a href="mailto:socalpermitrunner@gmail.com">
-                  socalpermitrunner@gmail.com
+                <a href={`mailto:${BUSINESS.email}`}>
+                  {BUSINESS.email}
                 </a>
               </dd>
             </div>
