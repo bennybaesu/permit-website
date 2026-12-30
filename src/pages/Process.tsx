@@ -1,83 +1,91 @@
 import { Link } from "react-router-dom";
+import PageHead from "../components/PageHead";
 
-const STEPS = [
+interface Step {
+  n: number;
+  t: string;
+  d: string;
+}
+
+const BEFORE: Step[] = [
   {
-    n: "01",
+    n: 1,
     t: "Intake",
-    d: "We confirm the jurisdiction from the parcel, not the mailing address. Being inside city limits doesn't always mean the city issues the permit.",
+    d: "We use the parcel, not the mailing address, to confirm who issues the permit. A property inside city limits doesn’t always get its permit from the city.",
   },
   {
-    n: "02",
+    n: 2,
     t: "Information",
-    d: "We collect everything the jurisdiction will ask for up front — owner authorization, contractor license, scope letter — so we're not chasing you mid-review.",
+    d: "We collect what the agency will ask for, such as the owner authorization, contractor license, and scope letter, so we don’t have to stop and ask you for it during review.",
   },
   {
-    n: "03",
+    n: 3,
     t: "Submittal",
-    d: "The package goes in checked against that jurisdiction's own list. Most delays start here, with an incomplete application that gets bounced before review even begins.",
-  },
-  {
-    n: "04",
-    t: "Plan check",
-    d: "Departments review in parallel, not in sequence. Building, fire, planning and public works each have their own queue and finish at different times. One of them is usually the reason a job looks stalled.",
-  },
-  {
-    n: "05",
-    t: "Corrections",
-    d: "The agency returns comments. We respond and resubmit, which restarts the review clock. Two rounds is normal. Four happens. This is the part nobody warns you about.",
-  },
-  {
-    n: "06",
-    t: "Issuance",
-    d: "Fees are paid, clearances close out, and the permit card is released to the job site.",
+    d: "We check the package against the agency’s own list before we submit it. An incomplete application can be sent back before review even begins.",
   },
 ];
+
+const LOOP: Step[] = [
+  {
+    n: 4,
+    t: "Plan check",
+    d: "Building, fire, planning, and public works review the plans at the same time, but each has its own queue and they finish at different times. If a job looks stalled, it’s often waiting on one of them.",
+  },
+  {
+    n: 5,
+    t: "Corrections",
+    d: "The agency returns comments. Your engineer makes the corrections and we resubmit the plans, which restarts the review. Two rounds is normal, and some jobs take four.",
+  },
+];
+
+const AFTER: Step[] = [
+  {
+    n: 6,
+    t: "Issuance",
+    d: "Fees are paid, any remaining clearances are closed out, and the permit card is released to the job site.",
+  },
+];
+
+function Steps({ steps }: { steps: Step[] }) {
+  return (
+    <>
+      {steps.map((s) => (
+        <li className="proc" key={s.n} value={s.n}>
+          <span className="proc__n" aria-hidden="true">
+            {s.n}
+          </span>
+          <div>
+            <h2>{s.t}</h2>
+            <p>{s.d}</p>
+          </div>
+        </li>
+      ))}
+    </>
+  );
+}
 
 export default function Process() {
   return (
     <>
-      <section className="section">
-        <div className="container container--narrow">
-          <p className="eyebrow">Plain English</p>
-          <h1>How permitting actually works</h1>
-          <p className="lead">
-            Most permit companies sell speed and leave the mechanics vague. Here
-            is the real sequence, including the part that goes backwards.
-          </p>
-        </div>
-      </section>
+      <PageHead title="How permitting works" narrow>
+        These are the steps a building permit goes through, including the one
+        that can send it back.
+      </PageHead>
 
-      <section className="section section--tight" style={{ background: "#fcfcfa", borderTop: "1px solid var(--concrete)", borderBottom: "1px solid var(--concrete)" }}>
+      <section className="section section--studio">
         <div className="container container--narrow">
-          {STEPS.map((s) => (
-            <div
-              key={s.n}
-              style={{
-                display: "grid",
-                gridTemplateColumns: "58px 1fr",
-                gap: 18,
-                padding: "22px 0",
-                borderBottom: "1px solid var(--concrete)",
-              }}
-            >
-              <div
-                style={{
-                  fontFamily: "var(--mono)",
-                  fontSize: 15,
-                  fontWeight: 600,
-                  color: "var(--terracotta)",
-                }}
-              >
-                {s.n}
-              </div>
-              <div>
-                <h3 style={{ marginBottom: 5 }}>{s.t}</h3>
-                <p className="muted" style={{ margin: 0, fontSize: 15 }}>
-                  {s.d}
-                </p>
-              </div>
-            </div>
-          ))}
+          <ol className="procs">
+            <Steps steps={BEFORE} />
+          </ol>
+          <div className="procs__loop">
+            <p className="procs__tag">These two steps can repeat</p>
+            <ol className="procs" start={4}>
+              <Steps steps={LOOP} />
+            </ol>
+          </div>
+          <ol className="procs" start={6}>
+            <Steps steps={AFTER} />
+          </ol>
         </div>
       </section>
 
@@ -85,19 +93,17 @@ export default function Process() {
         <div className="container container--narrow">
           <h2>Why your job can go backwards</h2>
           <p>
-            A flight never un-lands. A permit does. Every correction round sends
-            the job back into review with a fresh clock, and a job that&rsquo;s
-            been in plan check for sixty days may have been in three separate
-            queues in that time.
+            Each round of corrections sends the plans back into review, and the
+            review starts over. It can happen more than once on an ordinary job.
           </p>
           <p>
-            That&rsquo;s exactly why our tracker counts the rounds out loud and
-            names the department holding things up, instead of showing you a
-            progress bar that only ever moves one direction.
+            Our tracker shows which correction round you&rsquo;re on and which
+            departments still have comments, so you can see why a job moved
+            back a step.
           </p>
           <div className="btn-row">
             <Link to="/track" className="btn btn--blue">
-              See a live example
+              Check a project&rsquo;s status
             </Link>
           </div>
         </div>

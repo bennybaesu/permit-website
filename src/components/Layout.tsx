@@ -1,5 +1,12 @@
-import { useState } from "react";
-import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
+import { useEffect, useState } from "react";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigationType,
+} from "react-router-dom";
+import { COUNTIES } from "../data/counties";
 
 const LINKS = [
   { to: "/services", label: "Services" },
@@ -72,10 +79,10 @@ function Footer() {
       <div className="container">
         <div className="footer__grid">
           <div>
-            <h4>SoCal Permit Service</h4>
+            <h4 className="footer__brand">SoCal Permit Service</h4>
             <p style={{ margin: 0 }}>
-              Building permit expediting for contractors, plans firms and
-              homeowners across Southern California.
+              Building permits for contractors, plan and engineering firms,
+              and homeowners across Southern California.
             </p>
           </div>
           <div>
@@ -85,27 +92,22 @@ function Footer() {
                 <Link to="/services">All services</Link>
               </li>
               <li>
-                <Link to="/services">Permit project management</Link>
+                <Link to="/services">Permit Servicing</Link>
               </li>
               <li>
-                <Link to="/services">Insurance restoration</Link>
+                <Link to="/services">Full-Service</Link>
+              </li>
+              <li>
+                <Link to="/services">Consulting &amp; Feasibility</Link>
               </li>
             </ul>
           </div>
           <div>
             <h4>Where we file</h4>
             <ul>
-              <li>
-                <Link to="/jurisdictions/corona">Corona</Link>
-              </li>
-              <li>
-                <Link to="/jurisdictions/riverside-county">
-                  Riverside County
-                </Link>
-              </li>
-              <li>
-                <Link to="/jurisdictions">See all jurisdictions</Link>
-              </li>
+              {COUNTIES.map((c) => (
+                <li key={c.slug}>{c.name}</li>
+              ))}
             </ul>
           </div>
           <div>
@@ -124,8 +126,8 @@ function Footer() {
           </div>
         </div>
         <div className="footer__base">
-          © {new Date().getFullYear()} SoCal Permit Service. Demo site —
-          legal pages still needed before going live.
+          © {new Date().getFullYear()} SoCal Permit Service. Demo site.
+          Legal pages are still needed before going live.
         </div>
       </div>
     </footer>
@@ -133,10 +135,18 @@ function Footer() {
 }
 
 export default function Layout() {
+  const { pathname } = useLocation();
+  const navType = useNavigationType();
+
+  // New pages open at the top. Back and forward keep the browser's position.
+  useEffect(() => {
+    if (navType !== "POP") window.scrollTo(0, 0);
+  }, [pathname, navType]);
+
   return (
     <div className="shell">
       <Nav />
-      <main>
+      <main key={pathname}>
         <Outlet />
       </main>
       <Footer />

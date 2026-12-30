@@ -1,5 +1,6 @@
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import { useSearchParams } from "react-router-dom";
+import PageHead from "../components/PageHead";
 import StatusPlacard from "../components/StatusPlacard";
 import { findJob } from "../lib/store";
 import type { Job } from "../types";
@@ -64,7 +65,7 @@ export default function Track() {
     return (
       <section className="section">
         <div className="container container--narrow">
-          <StatusPlacard job={job} />
+          <StatusPlacard job={job} animate />
           <div style={{ marginTop: 20 }}>
             <button className="btn--link" onClick={reset}>
               ← Look up another project
@@ -75,8 +76,7 @@ export default function Track() {
             <a href="mailto:socalpermitrunner@gmail.com">
               socalpermitrunner@gmail.com
             </a>{" "}
-            or reply to any email from us. We&rsquo;d rather hear about it
-            than have you guess.
+            or reply to any email from us.
           </div>
         </div>
       </section>
@@ -84,73 +84,72 @@ export default function Track() {
   }
 
   return (
-    <section className="section">
-      <div className="container container--narrow">
-        <p className="eyebrow">Project status</p>
-        <h1>Where is my permit right now?</h1>
-        <p className="lead" style={{ marginBottom: 30 }}>
-          Enter the project number from your confirmation plus the last name on
-          the job. No account needed — forward it to whoever needs it.
-        </p>
-
-        <form className="lookup" onSubmit={submit}>
-          <div className="field">
-            <label htmlFor="locator">Project number</label>
-            <input
-              id="locator"
-              className="locator-input"
-              value={locator}
-              onChange={editLocator}
-              placeholder="RC-0000"
-              autoComplete="off"
-              spellCheck={false}
-              maxLength={7}
-            />
-            <p className="hint">
-              Two letters, four digits. It&rsquo;s on every email we send.
-            </p>
-          </div>
-
-          <div className="field">
-            <label htmlFor="verifier">Last name on the job</label>
-            <input
-              id="verifier"
-              value={verifier}
-              onChange={(e) => setVerifier(e.target.value)}
-              placeholder="Surname"
-              autoComplete="off"
-            />
-            <p className="hint">The property street address works too.</p>
-          </div>
-
-          <button type="submit" className="btn btn--primary">
-            Check status
-          </button>
-
-          {failed && (
-            <div className="error">
-              That combination doesn&rsquo;t match a job. Check the number and
-              try again, or email us at socalpermitrunner@gmail.com.
+    <>
+      <PageHead title="Where is my permit right now?" narrow>
+        Enter the project number from your confirmation and the last name on the
+        job. Anyone on your team can look it up the same way.
+      </PageHead>
+      <section className="section section--overlap">
+        <div className="container container--narrow">
+          <form className="lookup" onSubmit={submit}>
+            <div className="field">
+              <label htmlFor="locator">Project number</label>
+              <input
+                id="locator"
+                className="locator-input"
+                value={locator}
+                onChange={editLocator}
+                placeholder="RC-0000"
+                autoComplete="off"
+                spellCheck={false}
+                maxLength={7}
+              />
+              <p className="hint">
+                Two letters, four digits. It&rsquo;s on every email we send.
+              </p>
             </div>
-          )}
 
-          <div className="demo-keys">
-            <p>
-              <strong>Demo projects to try:</strong>
-            </p>
-            <p>
-              <code>RC-4471</code> + <code>Delgado</code> — sitting in plan check
-            </p>
-            <p>
-              <code>RC-4390</code> + <code>Whitfield</code> — needs something
-              from the client
-            </p>
-            <p>
-              <code>RC-4102</code> + <code>Serrano</code> — permit issued
-            </p>
-          </div>
-        </form>
-      </div>
-    </section>
+            <div className="field">
+              <label htmlFor="verifier">Last name on the job</label>
+              <input
+                id="verifier"
+                value={verifier}
+                onChange={(e) => setVerifier(e.target.value)}
+                placeholder="Surname"
+                autoComplete="off"
+              />
+              <p className="hint">The property street address works too.</p>
+            </div>
+
+            <button type="submit" className="btn btn--primary">
+              Check status
+            </button>
+
+            {failed && (
+              <div className="error">
+                That combination doesn&rsquo;t match a job. Check the number and
+                try again, or email us at socalpermitrunner@gmail.com.
+              </div>
+            )}
+
+            <div className="demo-keys">
+              <p>
+                <strong>Demo projects to try:</strong>
+              </p>
+              <p>
+                <code>RC-4471</code> + <code>Delgado</code>: in plan check
+              </p>
+              <p>
+                <code>RC-4390</code> + <code>Whitfield</code>: needs something
+                from the client
+              </p>
+              <p>
+                <code>RC-4102</code> + <code>Serrano</code>: permit issued
+              </p>
+            </div>
+          </form>
+        </div>
+      </section>
+    </>
   );
 }

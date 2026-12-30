@@ -10,14 +10,14 @@ export const SEED_JOBS: Job[] = [
     locator: "RC-4471",
     verifiers: ["delgado", "1420 e grand"],
     clientName: "Delgado",
-    projectType: "Fire rebuild — full reconstruction",
+    projectType: "Fire rebuild, full reconstruction",
     jurisdiction: "City of Corona",
     jurisdictionSlug: "corona",
     filedOn: "Jul 22, 2026",
     court: "city",
     courtHeadline: "City of Corona has your plans.",
     courtNote:
-      "Day 12 of review. Corona typically returns first comments in 15–20 business days. Nothing is needed from you right now.",
+      "Submitted Jul 22 and now in plan check. Nothing is needed from you right now.",
     lastUpdated: "Aug 15, 2026 · 8:15 AM",
     stages: [
       {
@@ -73,12 +73,12 @@ export const SEED_JOBS: Job[] = [
     locator: "RC-4390",
     verifiers: ["whitfield", "338 n olive"],
     clientName: "Whitfield",
-    projectType: "Room addition + electrical",
+    projectType: "Room addition",
     jurisdiction: "Riverside County (unincorporated)",
     jurisdictionSlug: "riverside-county",
     filedOn: "Jun 9, 2026",
     court: "you",
-    courtHeadline: "We need a signed owner authorization to respond.",
+    courtHeadline: "We need a signed owner authorization to resubmit.",
     courtNote:
       "Due Aug 19. Until we have it we can't resubmit, and the county's correction clock keeps running.",
     lastUpdated: "Aug 14, 2026 · 4:40 PM",
@@ -124,7 +124,7 @@ export const SEED_JOBS: Job[] = [
           "Building and Environmental Health each returned comments.",
         correctionRound: 2,
         correctionNote:
-          "Round 1 cleared Jul 12. This round needs a signed owner authorization from you before we can respond — everything else is already drafted on our side.",
+          "Round 1 cleared Jul 12. This round needs a signed owner authorization from you before we can resubmit. Everything else is ready on our side.",
       },
       {
         key: "issued",
@@ -138,7 +138,7 @@ export const SEED_JOBS: Job[] = [
     locator: "RC-4102",
     verifiers: ["serrano", "77 via cordoba"],
     clientName: "Serrano",
-    projectType: "Fire rebuild — like-for-like",
+    projectType: "Fire rebuild, like-for-like",
     jurisdiction: "City of Temecula",
     jurisdictionSlug: "temecula",
     filedOn: "Apr 10, 2026",
@@ -267,7 +267,7 @@ export const JURISDICTIONS: Jurisdiction[] = [
     fireAuthority: "Riverside County Fire Marshal",
     typicalTurnaround: "20–30 business days to first comments",
     notes: [
-      "Plan check is outsourced to a third-party firm — comments come back on their letterhead.",
+      "Plan check is outsourced to a third-party firm, so comments come back on their letterhead.",
       "Environmental Health review required for septic and well.",
       "Also issues permits for some contract cities.",
     ],
@@ -336,62 +336,49 @@ export const JURISDICTIONS: Jurisdiction[] = [
     eSubmittal: true,
     fireAuthority: "Orange County Fire Authority",
     typicalTurnaround: "20–30 business days to first comments",
-    notes: ["Unincorporated pockets are small but scattered — verify by parcel."],
+    notes: ["Unincorporated pockets are small and scattered, so verify by parcel."],
   },
 ];
 
 export const TIERS: ServiceTier[] = [
   {
     slug: "permit-management",
-    name: "Permit project management",
-    pitch: "You already have stamped plans. We push them through the city.",
+    name: "Permit Servicing",
+    pitch: "You already have stamped plans. We file them and follow up until the permit is issued.",
     includes: [
-      "Jurisdiction routing and submittal",
-      "Application preparation and filing as your authorized agent",
-      "Plan check correction responses and resubmittals",
-      "Department follow-up through approval",
-      "Live status tracking for your whole team",
+      "Confirming who issues your permit",
+      "Preparing and filing the application as your authorized agent",
+      "Corrections sent straight to your engineer, then resubmitted by us",
+      "Department follow-up all the way through approval",
+      "A status page your whole team can check",
     ],
     goodFitIf:
-      "You have drawings ready and want someone who already knows what this city asks for.",
+      "You have drawings ready and need to get them approved.",
   },
   {
     slug: "full-service",
-    name: "Full-service permitting",
-    pitch: "From drawings to permit card, one team owns the whole thing.",
+    name: "Full-Service: Blueprints to Permitting",
+    pitch: "From drawings to permits, one team manages the whole process.",
     includes: [
-      "Plan preparation through our engineering partner",
-      "Everything in permit project management",
       "Engineering and consultant coordination",
+      "Plan preparation through our engineering partner",
+      "Everything in Permit Servicing",
       "Fee calculation and payment handling",
     ],
     goodFitIf:
-      "You need drawings and permits, and you'd rather call one number than four.",
-  },
-  {
-    slug: "restoration",
-    name: "Insurance restoration permitting",
-    pitch: "Repair and rebuild work, priced and paced for insurance timelines.",
-    includes: [
-      "Fire, water and structural repair permits",
-      "Like-for-like and streamlined rebuild pathways",
-      "Volume pricing for restoration contractors",
-      "Documentation formatted for carriers and adjusters",
-    ],
-    goodFitIf:
-      "You run restoration jobs and need permits that keep pace with the claim.",
+      "You need plans and permits, and want a one-stop shop for both.",
   },
   {
     slug: "consulting",
-    name: "Feasibility & consulting",
-    pitch: "Answers before anyone spends money on drawings.",
+    name: "Consulting & Feasibility",
+    pitch: "Free engineering answers before anyone spends money on drawings.",
     includes: [
-      "Which jurisdiction actually issues this permit",
-      "What the city will require for your scope",
-      "Realistic timeline and fee estimate",
-      "Whether the project is viable as proposed",
+      "Whether your project is structurally feasible as proposed",
+      "The likely engineering approach and any problems we see",
+      "What the project is likely to involve and cost",
+      "Answers to any permitting questions",
     ],
     goodFitIf:
-      "You need to know what you're walking into before you commit.",
+      "You want an engineer's opinion before you commit.",
   },
 ];
