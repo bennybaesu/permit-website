@@ -1,5 +1,6 @@
 import { useState, type FormEvent } from "react";
 import { Link } from "react-router-dom";
+import PageHead from "../components/PageHead";
 import { JURISDICTIONS } from "../data/seed";
 
 type Path = null | "pro" | "owner";
@@ -20,12 +21,12 @@ export default function Start() {
       <section className="section">
         <div className="container container--narrow">
           <div className="saved">
-            Thanks — that&rsquo;s everything we need to get started.
+            Thanks. That&rsquo;s everything we need to get started.
           </div>
           <h1>We&rsquo;ll confirm the jurisdiction and get back to you</h1>
           <p className="lead">
-            You&rsquo;ll get a project number by email, and you can check
-            status any time without an account.
+            You&rsquo;ll get a project number by email, and you can use it to
+            check your status without an account.
           </p>
           <div className="callout">
             <strong>Developer note:</strong> this form doesn&rsquo;t submit
@@ -43,55 +44,54 @@ export default function Start() {
 
   if (!path) {
     return (
-      <section className="section">
-        <div className="container container--narrow">
-          <p className="eyebrow">Start a project</p>
-          <h1>First — who&rsquo;s pulling this permit?</h1>
-          <p className="lead" style={{ marginBottom: 30 }}>
-            The two paths need different documents, so we split them here
-            instead of making you scroll past questions that don&rsquo;t apply.
-          </p>
+      <>
+        <PageHead title="Who&rsquo;s pulling the permit?" narrow>
+          The documents are different for each, so pick one and we&rsquo;ll only
+          ask for what applies to you.
+        </PageHead>
+        <section className="section section--overlap">
+          <div className="container container--narrow">
+            <div className="grid grid--2">
+              <article className="card card--tier">
+                <h3>Licensed professional</h3>
+                <p style={{ fontSize: 15 }}>
+                  A contractor, architect, engineer, or plan firm pulling under
+                  a license.
+                </p>
+                <ul>
+                  <li>CSLB license number and classification</li>
+                  <li>Workers&rsquo; comp certificate</li>
+                  <li>Business license for the jurisdiction</li>
+                </ul>
+                <button
+                  className="btn btn--primary"
+                  onClick={() => setPath("pro")}
+                >
+                  Continue as a professional
+                </button>
+              </article>
 
-          <div className="grid grid--2">
-            <article className="card card--tier">
-              <h3>Licensed professional</h3>
-              <p style={{ fontSize: 15 }}>
-                A contractor, architect, engineer or plans firm pulling under a
-                license.
-              </p>
-              <ul>
-                <li>CSLB license number and classification</li>
-                <li>Workers&rsquo; comp certificate</li>
-                <li>Business license for the jurisdiction</li>
-              </ul>
-              <button
-                className="btn btn--primary"
-                onClick={() => setPath("pro")}
-              >
-                Continue as a professional
-              </button>
-            </article>
-
-            <article className="card card--tier">
-              <h3>Owner&ndash;builder</h3>
-              <p style={{ fontSize: 15 }}>
-                A property owner pulling the permit in their own name.
-              </p>
-              <ul>
-                <li>Proof of ownership</li>
-                <li>Owner&ndash;builder declaration</li>
-                <li>Notarized authorization for us to act as your agent</li>
-              </ul>
-              <button
-                className="btn btn--primary"
-                onClick={() => setPath("owner")}
-              >
-                Continue as an owner
-              </button>
-            </article>
+              <article className="card card--tier">
+                <h3>Owner&ndash;builder</h3>
+                <p style={{ fontSize: 15 }}>
+                  A property owner pulling the permit in their own name.
+                </p>
+                <ul>
+                  <li>Proof of ownership</li>
+                  <li>Owner&ndash;builder declaration</li>
+                  <li>Notarized authorization for us to act as your agent</li>
+                </ul>
+                <button
+                  className="btn btn--primary"
+                  onClick={() => setPath("owner")}
+                >
+                  Continue as an owner
+                </button>
+              </article>
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      </>
     );
   }
 
@@ -107,8 +107,8 @@ export default function Start() {
           {pro ? "Licensed professional" : "Owner–builder"} intake
         </h1>
         <p className="lead" style={{ marginBottom: 28 }}>
-          Everything the jurisdiction will ask for, collected once, so we
-          don&rsquo;t come back to you mid-review.
+          This covers what the agency will ask for, so we don&rsquo;t have to
+          stop and ask you during review.
         </p>
 
         <form className="lookup" onSubmit={submit}>
@@ -130,7 +130,7 @@ export default function Start() {
           <div className="field">
             <label htmlFor="jur">Jurisdiction (if you know it)</label>
             <select id="jur" defaultValue="">
-              <option value="">Not sure — confirm for me</option>
+              <option value="">Not sure, please confirm for me</option>
               {JURISDICTIONS.map((j) => (
                 <option key={j.slug} value={j.slug}>
                   {j.name}
@@ -222,7 +222,14 @@ export default function Start() {
           <div className="field">
             <label
               htmlFor="sms"
-              style={{ display: "flex", gap: 10, textTransform: "none", letterSpacing: 0, fontSize: 14, fontFamily: "var(--body)" }}
+              style={{
+                display: "flex",
+                gap: 10,
+                textTransform: "none",
+                letterSpacing: 0,
+                fontSize: 14,
+                fontFamily: "var(--body)",
+              }}
             >
               <input
                 id="sms"

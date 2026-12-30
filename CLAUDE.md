@@ -40,10 +40,15 @@ to routes like `/track` 404s.
 src/
   types.ts               Job, Stage, Department, Jurisdiction, ServiceTier
   data/seed.ts           Demo jobs, jurisdiction records, service tiers
+  data/counties.ts       Outlines for the county map on Home
   lib/store.ts           THE ONLY FILE THAT TOUCHES STORAGE
   components/
     Layout.tsx            Nav, footer, page shell (all routes nest in this)
     StatusPlacard.tsx    The client-facing status card
+    PageHead.tsx         Blueprint band at the top of inner pages
+    HouseDrawing.tsx     The home page hero drawing
+    CourtSteps.tsx       "Waiting on you / the agency / us" section on Home
+    TierCard.tsx         One service, used on Home and /services
   pages/                 One file per route; see App.tsx for the route table
   styles.css             All styling. Palette tokens at the top.
 ```
@@ -93,29 +98,25 @@ Use the variables, never raw hex values in components.
 | `--sage` | `#789783` | — | Completed stages, issued stamp |
 | `--studio` | `#FCFCFA` | — | Cards, nav bar, clean space |
 
-This is the same palette used in the logo (see below) — the two are kept in
-sync intentionally.
-
 Type: Archivo (display/headings), IBM Plex Sans (body), IBM Plex Mono (data,
 labels, eyebrows, project numbers). Loaded from Google Fonts in `index.html`.
 
 Quality floor, non-negotiable: responsive to mobile, visible keyboard focus,
 `prefers-reduced-motion` respected. Contractors read this on phones in trucks.
 
-### Logo
+### Motion
 
-- `src/assets/logo-mark.svg` — icon only (running figure, motion lines, arc,
-  ground line). Used in the nav brand and footer via `<img>`. Also the source
-  for `public/favicon.svg`.
-- `src/assets/logo-full.svg` — full horizontal lockup (mark + "SoCal Permit
-  Service" wordmark). Not currently wired into a page; saved as the
-  reference asset for print/social use. Its text uses the site's font stack
-  but, as a standalone SVG file, falls back to system fonts when opened
-  outside the app (Google Fonts aren't available in that context).
-- Both are hand-drawn line art built from the brand's original logo concept
-  (palm tree + drafting/blueprint marks + running figure), not a pixel copy
-  of a source file — recreate rather than edit in place if the design needs
-  to change.
+The home page opens with a short sequence (about three seconds): a house is
+drafted, the permit is stamped, and construction starts. Rules for this and any
+other animation:
+
+- CSS only, in `styles.css`. No animation library.
+- It plays once per visit, and any scroll, tap or key press ends it.
+- On phones the headline, copy and button show straight away.
+- Every animation is switched off by the `prefers-reduced-motion` block at the
+  end of `styles.css`. Keep that block last.
+
+There is no logo. The brand is the "SOCAL·PERMIT" wordmark in the nav.
 
 ## Voice
 
@@ -126,7 +127,11 @@ Plain and direct. Write from the reader's side of the screen.
   mistake we're deliberately not repeating
 - Buttons say what happens: "Check status", not "Submit"
 - Errors explain what went wrong and what to do next; they don't apologize
-- Say the number of days. Vagueness is what clients distrust.
+- No times on public pages: no hours, turnaround, or promised reply dates.
+  Agencies are unpredictable. A job's own dates on the tracker are fine.
+- No sales pitch, and no wording that makes homeowners feel talked down to
+- Say "agency" or "county" where it could be either. Don't default to "city"
+- We resubmit corrected plans; the client's engineer makes the corrections
 
 ## Domain vocabulary
 

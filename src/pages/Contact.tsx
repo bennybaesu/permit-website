@@ -1,39 +1,40 @@
 import { Link } from "react-router-dom";
+import PageHead from "../components/PageHead";
 
 export default function Contact() {
   return (
-    <section className="section">
-      <div className="container container--narrow">
-        <p className="eyebrow">Contact</p>
-        <h1>Talk to a person</h1>
-        <p className="lead" style={{ marginBottom: 28 }}>
-          Email for anything, urgent or not. We&rsquo;ll get back to you.
-        </p>
+    <>
+      <PageHead title="Contact us" narrow>
+        Email us with a question about your project, or about permits in
+        general.
+      </PageHead>
+      <section className="section">
+        <div className="container container--narrow">
+          <dl className="spec">
+            <div className="spec__row">
+              <dt>Email</dt>
+              <dd>
+                <a href="mailto:socalpermitrunner@gmail.com">
+                  socalpermitrunner@gmail.com
+                </a>
+              </dd>
+            </div>
+            <div className="spec__row">
+              <dt>Service area</dt>
+              <dd>Southern California</dd>
+            </div>
+          </dl>
 
-        <dl className="spec">
-          <div className="spec__row">
-            <dt>Email</dt>
-            <dd>
-              <a href="mailto:socalpermitrunner@gmail.com">
-                socalpermitrunner@gmail.com
-              </a>
-            </dd>
+          <div className="btn-row">
+            <Link to="/start" className="btn btn--primary">
+              Start a project
+            </Link>
+            <Link to="/track" className="btn btn--ghost">
+              Track a project
+            </Link>
           </div>
-          <div className="spec__row">
-            <dt>Service area</dt>
-            <dd>Southern California</dd>
-          </div>
-        </dl>
-
-        <div className="btn-row">
-          <Link to="/start" className="btn btn--primary">
-            Start a project
-          </Link>
-          <Link to="/track" className="btn btn--ghost">
-            Track a project
-          </Link>
         </div>
-      </div>
-    </section>
+      </section>
+    </>
   );
 }

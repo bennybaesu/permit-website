@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import type { Court, DeptState, Job, StageState } from "../types";
 
 const COURT_TAG: Record<Court, string> = {
@@ -19,9 +20,16 @@ function box(state: StageState) {
   return <div className={cls} aria-hidden="true">{state === "done" ? "✓" : ""}</div>;
 }
 
-export default function StatusPlacard({ job }: { job: Job }) {
+export default function StatusPlacard({
+  job,
+  animate = false,
+}: {
+  job: Job;
+  /** Play the entrance. Off in the admin preview, which re-renders on edits. */
+  animate?: boolean;
+}) {
   return (
-    <div className="placard">
+    <div className={animate ? "placard placard--enter" : "placard"}>
       <div className="placard__perf" />
 
       {job.court === "done" && <div className="stamp">ISSUED</div>}
@@ -49,6 +57,7 @@ export default function StatusPlacard({ job }: { job: Job }) {
           <div
             key={st.key}
             className={`stage${st.state === "pending" ? " stage--pending" : ""}`}
+            style={{ "--i": i } as CSSProperties}
           >
             {box(st.state)}
             <div className="stage__body">
